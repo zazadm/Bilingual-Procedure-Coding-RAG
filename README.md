@@ -1,7 +1,9 @@
 Bilingual Dual-Knowledge RAG medical procedure coding system
 
 ## Repository Structure
-RAG_ICD9CM_GitHub/
+
+```text
+Bilingual-Procedure-Coding-RAG/
 ├── notebooks/
 │   ├── 01_Data_Exploration.ipynb
 │   ├── 02_Final_Document_Quality_Check.ipynb
@@ -14,7 +16,7 @@ RAG_ICD9CM_GitHub/
 │   ├── 09_Precision_Recall_F1_Analysis.ipynb
 │   └── 10_Ablation_Study.ipynb
 ├── src/
-│   ├── init.py
+│   ├── __init__.py
 │   └── rag_engine.py
 ├── data/
 │   ├── processed/
@@ -30,9 +32,11 @@ RAG_ICD9CM_GitHub/
 │   ├── 03_Persian_Code_Generation.ipynb
 │   ├── 04_Persian_English_Coding_Evaluation.ipynb
 │   └── outputs/
+├── .gitignore
 ├── app.py
 ├── requirements.txt
 └── README.md
+```
 
 ## Sample Dataset
 
