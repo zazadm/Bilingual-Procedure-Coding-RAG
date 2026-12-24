@@ -1,0 +1,5 @@
+﻿Condition,System,Retrieval_Level,K,N,Hits_at_5,MRR_at_5
+Ablation,ICHI,Record-level,5,791,790,0.9243994943109987
+Ablation,ICHI,Code-level,5,791,790,0.9762958280657396
+Ablation,ICD-9-CM,Record-level,5,795,792,0.9058071278825995
+Ablation,ICD-9-CM,Code-level,5,795,792,0.9618029350104822

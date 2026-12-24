@@ -1,0 +1,9 @@
+﻿System,Attribution_Category,Count,N,Percent
+ICHI,Retrieved + Correct Generation,784,791,99.11504424778761
+ICHI,Retrieved + Incorrect Generation,5,791,0.6321112515802781
+ICHI,Not Retrieved + Incorrect Generation,2,791,0.2528445006321113
+ICHI,Not Retrieved + Correct Generation,0,791,0.0
+ICD-9-CM,Retrieved + Correct Generation,768,795,96.60377358490567
+ICD-9-CM,Retrieved + Incorrect Generation,22,795,2.767295597484277
+ICD-9-CM,Not Retrieved + Incorrect Generation,5,795,0.628930817610063
+ICD-9-CM,Not Retrieved + Correct Generation,0,795,0.0

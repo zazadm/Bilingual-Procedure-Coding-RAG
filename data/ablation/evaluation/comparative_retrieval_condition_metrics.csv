@@ -1,0 +1,49 @@
+﻿System,Retrieval_Level,Metric,Condition,N,Hits,Value
+ICHI,Record-level,Hit@1,Historical Baseline,791,704,0.8900126422250316
+ICHI,Record-level,Hit@3,Historical Baseline,791,787,0.9949431099873578
+ICHI,Record-level,Hit@5,Historical Baseline,791,789,0.9974715549936789
+ICHI,Record-level,MRR@5,Historical Baseline,791,789,0.9396755162241888
+ICHI,Record-level,Hit@1,Reproduced Baseline,791,704,0.8900126422250316
+ICHI,Record-level,Hit@3,Reproduced Baseline,791,787,0.9949431099873578
+ICHI,Record-level,Hit@5,Reproduced Baseline,791,789,0.9974715549936789
+ICHI,Record-level,MRR@5,Reproduced Baseline,791,789,0.9396755162241888
+ICHI,Record-level,Hit@1,Ablation,791,683,0.8634639696586599
+ICHI,Record-level,Hit@3,Ablation,791,781,0.9873577749683944
+ICHI,Record-level,Hit@5,Ablation,791,790,0.9987357774968394
+ICHI,Record-level,MRR@5,Ablation,791,790,0.9243994943109988
+ICHI,Code-level,Hit@1,Historical Baseline,791,770,0.9734513274336283
+ICHI,Code-level,Hit@3,Historical Baseline,791,788,0.9962073324905183
+ICHI,Code-level,Hit@5,Historical Baseline,791,789,0.9974715549936789
+ICHI,Code-level,MRR@5,Historical Baseline,791,789,0.9838811630847029
+ICHI,Code-level,Hit@1,Reproduced Baseline,791,770,0.9734513274336283
+ICHI,Code-level,Hit@3,Reproduced Baseline,791,788,0.9962073324905183
+ICHI,Code-level,Hit@5,Reproduced Baseline,791,789,0.9974715549936789
+ICHI,Code-level,MRR@5,Reproduced Baseline,791,789,0.9838811630847029
+ICHI,Code-level,Hit@1,Ablation,791,757,0.9570164348925411
+ICHI,Code-level,Hit@3,Ablation,791,789,0.9974715549936789
+ICHI,Code-level,Hit@5,Ablation,791,790,0.9987357774968394
+ICHI,Code-level,MRR@5,Ablation,791,790,0.9762958280657396
+ICD-9-CM,Record-level,Hit@1,Historical Baseline,795,668,0.8402515723270441
+ICD-9-CM,Record-level,Hit@3,Historical Baseline,795,776,0.9761006289308176
+ICD-9-CM,Record-level,Hit@5,Historical Baseline,795,790,0.9937106918238994
+ICD-9-CM,Record-level,MRR@5,Historical Baseline,795,790,0.9077148846960168
+ICD-9-CM,Record-level,Hit@1,Reproduced Baseline,795,672,0.8452830188679246
+ICD-9-CM,Record-level,Hit@3,Reproduced Baseline,795,778,0.9786163522012579
+ICD-9-CM,Record-level,Hit@5,Reproduced Baseline,795,790,0.9937106918238994
+ICD-9-CM,Record-level,MRR@5,Reproduced Baseline,795,790,0.9113417190775681
+ICD-9-CM,Record-level,Hit@1,Ablation,795,664,0.8352201257861636
+ICD-9-CM,Record-level,Hit@3,Ablation,795,777,0.9773584905660377
+ICD-9-CM,Record-level,Hit@5,Ablation,795,792,0.9962264150943396
+ICD-9-CM,Record-level,MRR@5,Ablation,795,792,0.9058071278825994
+ICD-9-CM,Code-level,Hit@1,Historical Baseline,795,738,0.9283018867924528
+ICD-9-CM,Code-level,Hit@3,Historical Baseline,795,782,0.9836477987421384
+ICD-9-CM,Code-level,Hit@5,Historical Baseline,795,790,0.9937106918238994
+ICD-9-CM,Code-level,MRR@5,Historical Baseline,795,790,0.9568343815513628
+ICD-9-CM,Code-level,Hit@1,Reproduced Baseline,795,743,0.9345911949685535
+ICD-9-CM,Code-level,Hit@3,Reproduced Baseline,795,783,0.9849056603773585
+ICD-9-CM,Code-level,Hit@5,Reproduced Baseline,795,790,0.9937106918238994
+ICD-9-CM,Code-level,MRR@5,Reproduced Baseline,795,790,0.960566037735849
+ICD-9-CM,Code-level,Hit@1,Ablation,795,743,0.9345911949685535
+ICD-9-CM,Code-level,Hit@3,Ablation,795,784,0.9861635220125786
+ICD-9-CM,Code-level,Hit@5,Ablation,795,792,0.9962264150943396
+ICD-9-CM,Code-level,MRR@5,Ablation,795,792,0.9618029350104822

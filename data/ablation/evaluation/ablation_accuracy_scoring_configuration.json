@@ -1,0 +1,32 @@
+{
+  "condition": "Ablation",
+  "primary_comparator": "Historical Baseline",
+  "historical_notebook": "notebooks/06_RAG_Evaluation.ipynb",
+  "historical_notebook_sha256": "743923d9dbe379d4c619ddec0a6057863659415598220f43954edc29517ab291",
+  "historical_cell_index": 4,
+  "historical_functions": {
+    "score_icd9cm_weighted_hierarchical": {
+      "notebook": "notebooks/06_RAG_Evaluation.ipynb",
+      "cell_index": 4,
+      "source_sha256": "7bfb895c2041f78b52075b89d052f2638d22c6c75cc620f540cb9b2ddba9db44",
+      "source": "def score_icd9cm_weighted_hierarchical(\n    reference_code,\n    predicted_code\n):\n    \"\"\"\n    ICD-9-CM Weighted Hierarchical Accuracy\n\n    Accuracy = MA * (0.6 + 0.4 * MB)\n\n    MA:\n        1 if the two-digit major/root section matches exactly,\n        otherwise 0.\n\n    MB:\n        Number of matching decimal digits from the left\n        divided by the length of decimal part B\n        in the REFERENCE code.\n    \"\"\"\n\n    if reference_code is None or predicted_code is None:\n        raise ValueError(\"ICD-9-CM codes cannot be None.\")\n\n    ref = str(reference_code).strip()\n    pred = str(predicted_code).strip()\n\n    if \".\" not in ref or \".\" not in pred:\n        raise ValueError(\n            f\"Expected decimal ICD-9-CM procedure codes. \"\n            f\"Got ref={ref}, pred={pred}\"\n        )\n\n    ref_major, ref_decimal = ref.split(\".\", 1)\n    pred_major, pred_decimal = pred.split(\".\", 1)\n\n    # Major/root section = two digits before decimal\n    MA = int(\n        ref_major == pred_major\n        and len(ref_major) == 2\n        and len(pred_major) == 2\n    )\n\n    if MA == 0:\n        MB = 0.0\n        accuracy = 0.0\n\n    else:\n        matching_digits = 0\n\n        for r_digit, p_digit in zip(\n            ref_decimal,\n            pred_decimal\n        ):\n            if r_digit == p_digit:\n                matching_digits += 1\n            else:\n                break\n\n        MB = (\n            matching_digits\n            / len(ref_decimal)\n        )\n\n        accuracy = (\n            MA\n            * (\n                0.6\n                + 0.4 * MB\n            )\n        )\n\n    return {\n        \"MA\": MA,\n        \"MB\": MB,\n        \"overall\": accuracy\n    }"
+    },
+    "score_ichi_weighted_hierarchical": {
+      "notebook": "notebooks/06_RAG_Evaluation.ipynb",
+      "cell_index": 4,
+      "source_sha256": "a57c943688ed2ed0946d3ebd235edcd19635ca95e20bb4fe8a609eabedd5754f",
+      "source": "def score_ichi_weighted_hierarchical(\n    reference_code,\n    predicted_code\n):\n    \"\"\"\n    ICHI Weighted Hierarchical Accuracy\n\n    ST = m1 * (3m1 + 2m2 + m3) / 6\n    SA = m4 * (2m4 + m5) / 3\n    SM = m6 * (2m6 + m7) / 3\n\n    Overall =\n        0.45 * ST\n        + 0.35 * SA\n        + 0.20 * SM\n    \"\"\"\n\n    if reference_code is None or predicted_code is None:\n        raise ValueError(\"ICHI codes cannot be None.\")\n\n    ref = str(reference_code).strip().replace(\".\", \"\")\n    pred = str(predicted_code).strip().replace(\".\", \"\")\n\n    if len(ref) != 7 or len(pred) != 7:\n        raise ValueError(\n            f\"ICHI codes must contain exactly 7 characters \"\n            f\"after removing dots. Got ref={reference_code}, \"\n            f\"pred={predicted_code}\"\n        )\n\n    matches = [\n        int(r == p)\n        for r, p in zip(ref, pred)\n    ]\n\n    m1, m2, m3, m4, m5, m6, m7 = matches\n\n    ST = (\n        m1\n        * (3 * m1 + 2 * m2 + m3)\n        / 6\n    )\n\n    SA = (\n        m4\n        * (2 * m4 + m5)\n        / 3\n    )\n\n    SM = (\n        m6\n        * (2 * m6 + m7)\n        / 3\n    )\n\n    overall = (\n        0.45 * ST\n        + 0.35 * SA\n        + 0.20 * SM\n    )\n\n    return {\n        \"ST\": ST,\n        \"SA\": SA,\n        \"SM\": SM,\n        \"overall\": overall,\n        \"matches\": matches\n    }"
+    }
+  },
+  "historical_reproduction_tolerance": 1e-12,
+  "historical_records_validated": 1586,
+  "historical_score_reproduction_pass": true,
+  "ablation_records_scored": 1586,
+  "reference_codes_preserved_as_strings": true,
+  "predicted_codes_preserved_as_strings": true,
+  "component_full_match_definition": "Historical component score equals 1",
+  "component_mean_score_definition": "Arithmetic mean of historical component scores",
+  "weighted_accuracy_definition": "Arithmetic mean of record-level weighted scores",
+  "generation_api_called": false,
+  "embedding_api_called": false
+}

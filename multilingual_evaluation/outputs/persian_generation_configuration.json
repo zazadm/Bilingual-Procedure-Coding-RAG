@@ -1,0 +1,41 @@
+{
+    "generation_model": "gemini-3.7-flash",
+    "temperature": 0,
+    "top_k": 5,
+    "generation_architecture": "separate",
+    "query_language": "Persian",
+    "prompt_language": "English",
+    "response_format": "json_object",
+    "strict_candidate_selection": true,
+    "original_notebook": "notebooks\\05_RAG_Generation_and_Final_Coding.ipynb",
+    "original_functions": {
+        "build_ichi_context": {
+            "original_notebook_index": 3,
+            "sha256": "c760ed635855b2067ebdba8026a79502aed95c73e406db4129e7d67b18bf26aa"
+        },
+        "build_icd9cm_context": {
+            "original_notebook_index": 3,
+            "sha256": "62c920fbe363991384376f22e6dd8d075b7d05c2a7afc6c98434cd9c8cca9559"
+        },
+        "build_ichi_generation_prompt": {
+            "original_notebook_index": 4,
+            "sha256": "73af6dd50ab0b8525c44fa8179fafebd9ef660832bd75c009d4af705cd8ae464"
+        },
+        "build_icd9cm_generation_prompt": {
+            "original_notebook_index": 4,
+            "sha256": "571cac1684d97926e01692545965fea9d59fc9f03c890ebc5f07fd80e8f0e91c"
+        },
+        "generate_code": {
+            "original_notebook_index": 5,
+            "sha256": "d94a477dcee48ec10953977d57ed25fadddb7994a04371cca57e672c4fa6a457"
+        },
+        "generate_ichi_code": {
+            "original_notebook_index": 5,
+            "sha256": "136ce2371e06fa2d00eadd971a97a646559d9f6555d3041a46fe42c1e62b24f1"
+        },
+        "generate_icd9cm_code": {
+            "original_notebook_index": 5,
+            "sha256": "095e139151fdd03184c18f43ad3f2d5b96962b832a73bdbaf8a2dfcbf911b5f8"
+        }
+    }
+}

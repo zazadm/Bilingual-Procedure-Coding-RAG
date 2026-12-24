@@ -1,0 +1,13 @@
+﻿System,Validation,Max_Absolute_Difference,QA_Pass
+ICHI,Baseline custom PRF vs sklearn,0.0,True
+ICHI,Ablation custom PRF vs sklearn,2.220446049250313e-16,True
+ICHI,MICRO_PRECISION vs Cell 50A exact bootstrap,1.0603497246908233e-16,True
+ICHI,MICRO_RECALL vs Cell 50A exact bootstrap,1.0603497246908233e-16,True
+ICHI,MICRO_F1 vs Cell 50A exact bootstrap,1.0603497246908233e-16,True
+ICHI,WEIGHTED_RECALL vs Cell 50A exact bootstrap,1.0603497246908233e-16,True
+ICD-9-CM,Baseline custom PRF vs sklearn,0.0,True
+ICD-9-CM,Ablation custom PRF vs sklearn,1.1102230246251565e-16,True
+ICD-9-CM,MICRO_PRECISION vs Cell 50A exact bootstrap,1.0928757898653885e-16,True
+ICD-9-CM,MICRO_RECALL vs Cell 50A exact bootstrap,1.0928757898653885e-16,True
+ICD-9-CM,MICRO_F1 vs Cell 50A exact bootstrap,1.0928757898653885e-16,True
+ICD-9-CM,WEIGHTED_RECALL vs Cell 50A exact bootstrap,1.0928757898653885e-16,True

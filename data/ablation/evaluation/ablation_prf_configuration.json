@@ -1,0 +1,29 @@
+{
+  "condition": "Ablation",
+  "historical_comparator": "Historical Baseline",
+  "evaluation_type": "Single-label multiclass classification",
+  "evaluation_function": "precision_recall_fscore_support",
+  "scikit_learn_version": "1.9.1",
+  "numpy_version": "2.4.6",
+  "zero_division": 0,
+  "averaging_methods": [
+    "Micro",
+    "Macro (Union)",
+    "Macro (Reference)",
+    "Weighted"
+  ],
+  "macro_union_labels": "Union of reference and predicted codes",
+  "macro_reference_labels": "Reference codes only",
+  "weighted_labels": "Union of reference and predicted codes",
+  "weighted_class_weights": "Reference support",
+  "code_representation": "Exact strings without numeric conversion",
+  "per_class_label_scope": "Union of reference and predicted codes",
+  "historical_validation_source": "Previously reported Notebook 09 metrics",
+  "historical_validation_precision": "Six decimal places",
+  "historical_validation_tolerance": 1e-06,
+  "historical_prf_reproduction_pass": true,
+  "confidence_intervals_calculated": false,
+  "paired_statistical_tests_performed": false,
+  "generation_api_called": false,
+  "embedding_api_called": false
+}

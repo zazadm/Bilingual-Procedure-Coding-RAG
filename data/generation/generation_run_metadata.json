@@ -1,0 +1,23 @@
+{
+  "exported_at": "2026-09-06T20:44:28.565861",
+  "generation_model": "gemini-3.7-flash",
+  "embedding_model": "gemini-embedding-2",
+  "embedding_dimensions": 1536,
+  "query_task_type": "RETRIEVAL_QUERY",
+  "generation_architecture": "separate",
+  "top_k": 5,
+  "strict_candidate_selection": true,
+  "generation_output_format": {
+    "code": "SELECTED_CODE"
+  },
+  "total_execution_records": 797,
+  "expected_ichi_tasks": 791,
+  "expected_icd9cm_tasks": 795,
+  "completed_ichi_tasks": 791,
+  "completed_icd9cm_tasks": 795,
+  "complete_rows": 797,
+  "partial_rows": 0,
+  "not_started_rows": 0,
+  "hierarchical_accuracy_calculated": false,
+  "hierarchical_accuracy_note": "Hierarchical weighted accuracy will be calculated offline from reference and predicted codes."
+}

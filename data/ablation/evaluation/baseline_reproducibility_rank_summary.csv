@@ -1,0 +1,5 @@
+﻿System,Retrieval_Level,N,Unchanged_n,Unchanged_percent,Improved_n,Improved_percent,Worsened_n,Worsened_percent,Both_Missed_n,Identical_Successful_Rank_n
+ICHI,Record-level,791,791,100.0,0,0.0,0,0.0,2,789
+ICHI,Code-level,791,791,100.0,0,0.0,0,0.0,2,789
+ICD-9-CM,Record-level,795,785,98.74213836477988,9,1.1320754716981132,1,0.12578616352201258,5,780
+ICD-9-CM,Code-level,795,787,98.99371069182389,7,0.8805031446540881,1,0.12578616352201258,5,782

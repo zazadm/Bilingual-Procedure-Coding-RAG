@@ -1,0 +1,13 @@
+﻿Comparison,System,Retrieval_Level,N,Baseline_Failures,Ablation_Failures,Recovered,New_Failures,Persistent_Failures,Successful_in_Both,Net_Failure_Change
+Primary,ICHI,Record-level,791,2,1,1,0,1,789,-1
+Primary,ICHI,Code-level,791,2,1,1,0,1,789,-1
+Primary,ICD-9-CM,Record-level,795,5,3,2,0,3,790,-2
+Primary,ICD-9-CM,Code-level,795,5,3,2,0,3,790,-2
+Primary,Overall,Record-level,1586,7,4,3,0,4,1579,-3
+Primary,Overall,Code-level,1586,7,4,3,0,4,1579,-3
+Sensitivity,ICHI,Record-level,791,2,1,1,0,1,789,-1
+Sensitivity,ICHI,Code-level,791,2,1,1,0,1,789,-1
+Sensitivity,ICD-9-CM,Record-level,795,5,3,2,0,3,790,-2
+Sensitivity,ICD-9-CM,Code-level,795,5,3,2,0,3,790,-2
+Sensitivity,Overall,Record-level,1586,7,4,3,0,4,1579,-3
+Sensitivity,Overall,Code-level,1586,7,4,3,0,4,1579,-3

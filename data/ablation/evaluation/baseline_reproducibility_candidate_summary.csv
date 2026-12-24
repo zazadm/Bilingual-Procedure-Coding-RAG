@@ -1,0 +1,4 @@
+﻿System,N,Ordered_Agreement_n,Ordered_Agreement_percent,Unordered_Agreement_n,Unordered_Agreement_percent,Top1_Agreement_n,Top1_Agreement_percent,Reordered_Only_n,Reordered_Only_percent,Composition_Changed_n,Composition_Changed_percent,Mean_Code_Overlap_at_5,Median_Code_Overlap_at_5,SD_Code_Overlap_at_5,Mean_Positional_Agreement,Mean_Unique_Code_Jaccard,Reference_Code_Rank_Agreement_percent
+ICHI,791,791,100.0,791,100.0,791,100.0,0,0.0,0,0.0,1.0,1.0,0.0,1.0,1.0,100.0
+ICD-9-CM,795,665,83.64779874213836,665,83.64779874213836,784,98.61635220125787,0,0.0,130,16.352201257861637,0.9567295597484277,1.0,0.11195254063369861,0.9328301886792453,0.9310601976639712,98.9937106918239
+Overall,1586,1456,91.80327868852459,1456,91.80327868852459,1575,99.30643127364439,0,0.0,130,8.19672131147541,0.9783102143757881,1.0,0.08213964939574687,0.9663303909205548,0.9654431633939831,99.49558638083228

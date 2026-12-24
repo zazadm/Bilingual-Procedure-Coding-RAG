@@ -1,0 +1,16 @@
+{
+  "source_notebook": "notebooks/06_RAG_Evaluation.ipynb",
+  "function_sha256": {
+    "score_ichi_weighted_hierarchical": "a57c943688ed2ed0946d3ebd235edcd19635ca95e20bb4fe8a609eabedd5754f",
+    "score_icd9cm_weighted_hierarchical": "7bfb895c2041f78b52075b89d052f2638d22c6c75cc620f540cb9b2ddba9db44",
+    "bootstrap_mean_ci": "6191bbb75ead475ad8abc3eb0495f5384ee95320d6f0e3258d2c61e2ba48097b",
+    "get_ichi_character_matches": "ef8c3d9fe72f1dd658f63d4acde9760cfa5ca0901c73fcc072b3078797e6c157",
+    "get_icd9_component_matches": "7b73609e1d378b4b0236b49645395f479e97dc09a828e6424eb2c1c362e9b672",
+    "component_summary": "69c2ee9fc8e035904bdad5fa5e8413a41f2d4bc12ec946b2bade711430dc3acf"
+  },
+  "bootstrap_resamples": 1000,
+  "confidence_level": 0.95,
+  "random_seed": 42,
+  "historical_score_validation": "PASS",
+  "historical_ci_validation": "PASS"
+}

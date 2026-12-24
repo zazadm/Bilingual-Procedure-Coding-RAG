@@ -1,0 +1,66 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Complete research datasets
+df_final*.xlsx
+kb_cm*.xlsx
+
+# Exclude Excel files except the approved sample
+*.xlsx
+!data/processed/sample_dataset.xlsx
+
+# Knowledge base documents
+*.jsonl
+
+# Embedding vectors
+*.npy
+*.npz
+
+# FAISS indexes
+*.faiss
+vector_db/
+
+# Serialized models
+*.pkl
+*.joblib
+
+# Intermediate checkpoints
+*checkpoint*
+
+# Application history
+demo_history.csv
+
+# Deployment files
+deployment/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.log
+*.zip
+
+# Local development settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

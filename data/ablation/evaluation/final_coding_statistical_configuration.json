@@ -1,0 +1,19 @@
+{
+  "comparison": "Historical Baseline vs Ablation",
+  "alpha": 0.05,
+  "multiple_comparison_method": "Holm",
+  "holm_family_size": 12,
+  "accuracy_result_rows": 14,
+  "equivalent_accuracy_metrics": 2,
+  "confidence_intervals": "Unadjusted 95% confidence intervals",
+  "paired_difference_bootstrap": "Query-level clustered percentile bootstrap",
+  "bootstrap_iterations": 10000,
+  "prf_manuscript_reporting": "Descriptive only",
+  "prf_inferential_results_included": false,
+  "prf_bootstrap_results_preserved": true,
+  "prf_permutation_test_required": false,
+  "analysis_scope_decision": "Post hoc simplification following bootstrap diagnostic assessment",
+  "new_statistical_tests_performed": false,
+  "generation_api_called": false,
+  "embedding_api_called": false
+}

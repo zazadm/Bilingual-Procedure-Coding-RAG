@@ -1,0 +1,60 @@
+{
+  "condition": "Ablation",
+  "generation_model": "gemini-3.7-flash",
+  "provider": "AvalAI",
+  "base_url": "https://api.avalai.ir/v1",
+  "api_method": "chat.completions.create",
+  "temperature": 0,
+  "response_format": {
+    "type": "json_object"
+  },
+  "top_k": 5,
+  "generation_architecture": "separate",
+  "message_roles": [
+    "user"
+  ],
+  "system_message_used": false,
+  "max_tokens_explicitly_specified": false,
+  "top_p_explicitly_specified": false,
+  "seed_explicitly_specified": false,
+  "strict_candidate_selection": true,
+  "generation_content_source": "content",
+  "similarity_score_decimal_places": 6,
+  "evaluation_metadata_in_messages": false,
+  "historical_notebook": "notebooks/05_RAG_Generation_and_Final_Coding.ipynb",
+  "historical_notebook_sha256": "e210aa6a20584cd3f8624d04a9660ca276973daccf54cd9672d836961f4259fc",
+  "historical_functions": [
+    {
+      "function_name": "build_ichi_context",
+      "notebook": "05_RAG_Generation_and_Final_Coding.ipynb",
+      "cell_index": 3,
+      "source_sha256": "c760ed635855b2067ebdba8026a79502aed95c73e406db4129e7d67b18bf26aa",
+      "source": "def build_ichi_context(\n    query_text,\n    retrieval_results\n):\n\n    context_parts = [\n        \"ICHI RETRIEVAL CONTEXT\",\n        \"\",\n        f\"Medical procedure query: {query_text.strip()}\",\n        \"\",\n        f\"Retrieved candidates: {len(retrieval_results)}\",\n        \"\"\n    ]\n\n    for result in retrieval_results:\n\n        context_parts.append(\n            f\"\"\"\n======================================================================\nICHI Candidate {result['rank']}\n======================================================================\n\nRank: {result['rank']}\nSimilarity Score: {result['similarity_score']:.6f}\n\n{result['content']}\n\"\"\".strip()\n        )\n\n    return \"\\n\\n\".join(\n        context_parts\n    )"
+    },
+    {
+      "function_name": "build_icd9cm_context",
+      "notebook": "05_RAG_Generation_and_Final_Coding.ipynb",
+      "cell_index": 3,
+      "source_sha256": "62c920fbe363991384376f22e6dd8d075b7d05c2a7afc6c98434cd9c8cca9559",
+      "source": "def build_icd9cm_context(\n    query_text,\n    retrieval_results\n):\n\n    context_parts = [\n        \"ICD-9-CM RETRIEVAL CONTEXT\",\n        \"\",\n        f\"Medical procedure query: {query_text.strip()}\",\n        \"\",\n        f\"Retrieved candidates: {len(retrieval_results)}\",\n        \"\"\n    ]\n\n    for result in retrieval_results:\n\n        context_parts.append(\n            f\"\"\"\n======================================================================\nICD-9-CM Candidate {result['rank']}\n======================================================================\n\nRank: {result['rank']}\nSimilarity Score: {result['similarity_score']:.6f}\n\n{result['content']}\n\"\"\".strip()\n        )\n\n    return \"\\n\\n\".join(\n        context_parts\n    )"
+    },
+    {
+      "function_name": "build_ichi_generation_prompt",
+      "notebook": "05_RAG_Generation_and_Final_Coding.ipynb",
+      "cell_index": 4,
+      "source_sha256": "73af6dd50ab0b8525c44fa8179fafebd9ef660832bd75c009d4af705cd8ae464",
+      "source": "def build_ichi_generation_prompt(\n    query_text,\n    ichi_context\n):\n    \"\"\"\n    Build the final grounded prompt for ICHI code selection.\n    \"\"\"\n\n    prompt = f\"\"\"\nYou are a medical procedure coding assistant specializing in ICHI.\n\nYour task is to assign the most appropriate ICHI code to the medical procedure.\n\nUse ONLY the retrieved candidates provided in the ICHI context below.\n\nRules:\n1. You MUST select a code that appears among the retrieved candidates.\n2. Do NOT generate or select any code outside the retrieved candidates.\n3. Compare the retrieved candidates based on the clinical meaning of the procedure and the ICHI Target, Action, and Means.\n4. Consider retrieval rank and similarity score together with the semantic and classification evidence, and select the best-supported code.\n5. Return ONLY valid JSON in exactly this format:\n{{\"code\":\"SELECTED_CODE\"}}\n\nMEDICAL PROCEDURE:\n{query_text.strip()}\n\nRETRIEVED ICHI CONTEXT:\n{ichi_context}\n\"\"\".strip()\n\n    return prompt"
+    },
+    {
+      "function_name": "build_icd9cm_generation_prompt",
+      "notebook": "05_RAG_Generation_and_Final_Coding.ipynb",
+      "cell_index": 4,
+      "source_sha256": "571cac1684d97926e01692545965fea9d59fc9f03c890ebc5f07fd80e8f0e91c",
+      "source": "def build_icd9cm_generation_prompt(\n    query_text,\n    icd9cm_context\n):\n    \"\"\"\n    Build the final grounded prompt for ICD-9-CM code selection.\n    \"\"\"\n\n    prompt = f\"\"\"\nYou are a medical procedure coding assistant specializing in ICD-9-CM procedures.\n\nYour task is to assign the most appropriate ICD-9-CM procedure code to the medical procedure.\n\nUse ONLY the retrieved candidates provided in the ICD-9-CM context below.\n\nRules:\n1. You MUST select a code that appears among the retrieved candidates.\n2. Do NOT generate or select any code outside the retrieved candidates.\n3. Compare the retrieved candidates based on the clinical meaning of the procedure and the classification evidence provided for each candidate.\n4. Consider the code hierarchy, reference procedure description, included terms, synonyms, and excluded terms when relevant.\n5. Consider retrieval rank and similarity score together with the semantic and classification evidence, and select the best-supported code.\n6. Return ONLY valid JSON in exactly this format:\n{{\"code\":\"SELECTED_CODE\"}}\n\nMEDICAL PROCEDURE:\n{query_text.strip()}\n\nRETRIEVED ICD-9-CM CONTEXT:\n{icd9cm_context}\n\"\"\".strip()\n\n    return prompt"
+    }
+  ],
+  "total_generation_tasks": 1586,
+  "total_candidate_positions": 7930,
+  "retry_policy_verified": false,
+  "generation_api_called": false
+}
